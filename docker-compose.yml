@@ -4,7 +4,9 @@ services:
     volumes:
       - mongo-data:/data/db
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      network: host
     environment:
       MONGODB_LINK: mongodb://mongo:27017/ems
     volumes:
@@ -12,9 +14,11 @@ services:
     depends_on:
       - mongo
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      network: host
     ports:
-      - "3000:80"
+      - "3001:80"
     depends_on:
       - backend
 volumes:
