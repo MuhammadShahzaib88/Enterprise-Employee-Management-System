@@ -14,7 +14,7 @@ const CardUI = (props) => {
           >
             <Avatar
               size={props?.imgSize || 64}
-              src={`https://employee-management-system-ujnj.onrender.com/${props.image}`}
+              src={`/${props.image}`}
               className="my-2"
             />
             {props.title && (
