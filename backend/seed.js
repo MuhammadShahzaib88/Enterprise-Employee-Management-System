@@ -6,7 +6,7 @@ const enc = (v) => AES.encrypt(JSON.stringify(v), key).toString();
 (async () => {
   await mongoose.connect(process.env.MONGODB_LINK);
   await User.create({
-    email: "admin@example.com", password: enc("Admin@12345"),
+    email: "admin@example.com", password: enc(process.env.ADMIN_PASSWORD),
     name: "Admin", position: "Manager", isSuperUser: true,
     joiningDate: new Date(), dateOfBirth: new Date("1995-01-01"),
     aadhar: enc("000000000000"), panNo: enc("TEST00000T"),

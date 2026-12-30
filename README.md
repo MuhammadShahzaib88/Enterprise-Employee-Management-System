@@ -83,3 +83,6 @@ The Employee Management System (EMS) is a web application developed to streamlin
 ## Contributing
 
 Contributions are welcome! If you find any issues or have suggestions for improvements, please open an issue or create a pull request.
+
+Original project: https://github.com/manushi1224/employee-management-system
+Docker setup: Muhammad Shahzaib
