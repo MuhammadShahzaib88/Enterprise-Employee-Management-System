@@ -9,6 +9,7 @@ services:
       network: host
     environment:
       MONGODB_LINK: mongodb://mongo:27017/ems
+      JWT_SECRET: ${JWT_SECRET}
     volumes:
       - uploads:/app/uploads
     depends_on:

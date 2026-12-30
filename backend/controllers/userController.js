@@ -25,6 +25,10 @@ const getUserById = async (req, res, next) => {
     user.aadhar = decAadhar;
     user.panNo = decPan;
   } catch (error) {}
+  if (user && uid !== req.userData.userId && !(await require("../middleware/guards").isAdmin(req))) {
+    user.aadhar = undefined;
+    user.panNo = undefined;
+  }
   return res
     .status(200)
     .send({ message: "User Found!", success: true, user: user });
@@ -133,7 +137,7 @@ const loginUser = async (req, res, next) => {
         email: existingUser.email,
         userId: existingUser._id,
       },
-      "secret_secret",
+      process.env.JWT_SECRET,
       { expiresIn: "1h" }
     );
   } catch (error) {
@@ -153,7 +157,7 @@ const loginUser = async (req, res, next) => {
 const displayUser = async (req, res, next) => {
   let users;
   try {
-    users = await userModel.find({});
+    users = await userModel.find({}).select("-password -aadhar -panNo");
   } catch {
     return res
       .status(404)

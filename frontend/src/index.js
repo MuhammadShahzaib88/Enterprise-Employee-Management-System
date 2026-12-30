@@ -4,10 +4,17 @@ import './index.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.min.js';
 import App from './App';
+import './theme.css';
 import reportWebVitals from './reportWebVitals';
 import axios from 'axios';
 
 axios.defaults.baseURL = '';
+
+axios.interceptors.request.use((config) => {
+  const session = JSON.parse(localStorage.getItem("items"));
+  if (session?.token) config.headers.Authorization = "Bearer " + session.token;
+  return config;
+});
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

@@ -30,4 +30,6 @@ userSchema.plugin(mongoValidator);
 
 const userModel = mongoose.model("User", userSchema);
 
+userSchema.set("toJSON", { transform: (d, ret) => { delete ret.password; return ret; } });
+
 module.exports = userModel;

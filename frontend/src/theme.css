@@ -1,0 +1,13 @@
+/* Professional theme */
+:root, body { --main-header:#4f46e5 !important; --sub-title:#0f766e !important; --secondary-font:#475569 !important; }
+body { background:#f1f5f9 !important; font-family:Inter,"Segoe UI",system-ui,sans-serif; }
+nav.navbar.bg-dark { background:linear-gradient(90deg,#1e1b4b,#4338ca) !important; padding:12px 0; }
+.navbar .nav-link { border-radius:8px; padding:6px 12px !important; }
+.navbar .nav-link:hover { background:rgba(255,255,255,.15); }
+form, .card { border:1px solid #e2e8f0 !important; border-radius:16px !important; box-shadow:0 8px 24px rgba(15,23,42,.07) !important; }
+form { background:#fff; }
+.form-label, .form-check-label { color:#334155 !important; font-weight:600; }
+.form-control { border-radius:10px !important; border:1px solid #cbd5e1; padding:10px 12px; }
+.form-control:focus { border-color:#4f46e5; box-shadow:0 0 0 3px rgba(79,70,229,.2); }
+.custom-button { background:#4f46e5 !important; color:#fff !important; border:0 !important; border-radius:10px !important; font-weight:600; }
+.custom-button:hover { background:#4338ca !important; }

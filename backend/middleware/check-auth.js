@@ -9,7 +9,7 @@ module.exports = async (req, res, next) => {
     if (!token) {
       throw new Error("Authentication failed!");
     }
-    const decodedToken = jwt.verify(token, "secret_secret");
+    const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
     const auth_user = (req.userData = { userId: decodedToken.userId });
     next();
   } catch (err) {

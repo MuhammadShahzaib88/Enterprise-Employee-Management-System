@@ -17,6 +17,7 @@ superUserRoutes.use(checkAuth);
 
 superUserRoutes.post(
   "/signup",
+  require("../middleware/guards").adminOnly,
   [
     check("email").normalizeEmail().isEmail(),
     check("name").notEmpty(),
