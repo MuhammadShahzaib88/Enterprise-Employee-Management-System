@@ -14,11 +14,11 @@ const AllLeaves = () => {
   const getLeaveStatus = (status) => {
     switch (status) {
       case "rejected":
-        return <span className="text-danger">Rejected</span>;
+        return <span className="badge bg-danger">Rejected</span>;
       case "approved":
-        return <span className="text-success">Approved</span>;
+        return <span className="badge bg-success">Approved</span>;
       default:
-        return <span>Pending</span>;
+        return <span className="badge bg-warning text-dark">Pending</span>;
     }
   };
 

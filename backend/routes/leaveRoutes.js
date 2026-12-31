@@ -9,7 +9,7 @@ const leaveRoutes = express.Router();
 const { adminOnly, selfOrAdmin } = require("../middleware/guards");
 leaveRoutes.use(require("../middleware/check-auth"));
 
-leaveRoutes.get("/applied-leave", leaveEmployee);
+leaveRoutes.get("/applied-leave", adminOnly, leaveEmployee);
 
 leaveRoutes.patch("/applyForleave/:uid", selfOrAdmin, applyForLeave);
 leaveRoutes.patch("/approve-leave/:leaveId", adminOnly, approveLeave);

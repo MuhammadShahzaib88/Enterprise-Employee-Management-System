@@ -4,6 +4,7 @@ const isOnLeave = (D1, D3) => {
   let startDate = Date.now();
   let endDate = Date.now();
   for (const d in D1) {
+    if (D1[d].leave_status !== "approved") continue;
     startDate = new Date(D1[d].startDate);
     endDate = new Date(D1[d].leaveDate);
     if (

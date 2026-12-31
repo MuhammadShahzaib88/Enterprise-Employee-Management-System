@@ -1,4 +1,5 @@
-import React from "react";
+import React, { useContext } from "react";
+import userContext from "../context/userContext";
 import {getLeaveData} from "../utils/leaveFunctions";
 import userOnLeave from "../utils/isOnLeave";
 import { Avatar } from "antd";
@@ -8,6 +9,9 @@ import getIcon from "../utils/getIcon";
 import { Link } from "react-router-dom";
 
 const LeaveUI = ({ employee, superuser }) => {
+  const auth = useContext(userContext);
+  const myLeaves = (auth.currentUser?.leaveDate || []).slice(-3).reverse();
+  const colors = { approved: "bg-success", rejected: "bg-danger", pending: "bg-warning text-dark" };
   const leaveUsers = userOnLeave(employee);
 
   if (superuser) {
@@ -44,7 +48,15 @@ const LeaveUI = ({ employee, superuser }) => {
 
   return (
     <div className="leave-section">
-      <h3>On Leave</h3>
+      <h3>My Leave Requests</h3>
+      {myLeaves.length === 0 && <div>Koi request nahi</div>}
+      {myLeaves.map((leave) => (
+        <div key={leave._id} className="d-flex justify-content-between mt-2">
+          <span>{leave.startDate} to {leave.leaveDate}</span>
+          <span className={"badge " + colors[leave.leave_status]}>{leave.leave_status}</span>
+        </div>
+      ))}
+      <h3 className="mt-4">On Leave</h3>
       {leaveUsers.map((user, index) => {
         return (
           <div key={index} className="d-flex justify-content-between mt-3">

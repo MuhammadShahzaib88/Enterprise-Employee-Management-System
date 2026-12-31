@@ -5,6 +5,15 @@ import CardUI from "../../UI/CardUI";
 import getIcon from "../../utils/getIcon";
 import "../pages/Profile.css"
 
+// Accepts a username or a full link
+const toUrl = (value, base) => {
+  if (!value) return null;
+  const v = value.trim();
+  if (/^https?:\/\//i.test(v)) return v;
+  if (/^(www\.)?(linkedin|github)\.com\//i.test(v)) return "https://" + v;
+  return base + encodeURIComponent(v.replace(/^@/, ""));
+};
+
 const ListGroupItem = (props) => {
   return (
     <ListGroup.Item>
@@ -13,7 +22,11 @@ const ListGroupItem = (props) => {
           {getIcon(props.icon)}
           {props.title}
         </span>
-        <span>{props.name}</span>
+        {props.href ? (
+          <a href={props.href} target="_blank" rel="noopener noreferrer">{props.name}</a>
+        ) : (
+          <span>{props.name}</span>
+        )}
       </span>
     </ListGroup.Item>
   );
@@ -32,11 +45,13 @@ const ProfileLinks = (props) => {
             <ListGroupItem name={props.user.email} title="Email" icon="email" />
             <ListGroupItem
               name={props.user.linkedInId}
+              href={toUrl(props.user.linkedInId, "https://www.linkedin.com/in/")}
               title="LinkedIn"
               icon="linkedIn"
             />
             <ListGroupItem
               name={props.user.githubId}
+              href={toUrl(props.user.githubId, "https://github.com/")}
               title="Github ID"
               icon="githubId"
             />
